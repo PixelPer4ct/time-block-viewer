@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://akllvuwbqcrwdixiqwhy.supabase.co; base-uri 'none'; form-action 'none'">
+<title>Time Tracker · Activity</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="viewer.js"></script></head>
+<body><main>
+<header>TIME TRACKER <button id="forget" hidden>Forget browser</button></header>
+<h1>Block details</h1>
+<p id="status" role="status">Opening encrypted activity…</p>
+<form hidden>
+<label for="code">Private pairing code</label>
+<input id="code" type="password" required autocomplete="off" spellcheck="false">
+<label><input id="remember" type="checkbox"> Remember on this personal device</label>
+<button>Unlock activity</button>
+</form>
+<section id="timeline"></section>
+</main></body></html>

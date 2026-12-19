@@ -1,0 +1,13 @@
+:root{font:17px/1.5 system-ui;color:#172f36;background:#eff5f4}
+main{max-width:38rem;margin:auto;padding:5vh 4vw}
+header{display:flex;justify-content:space-between;align-items:center;letter-spacing:.12em;font-weight:750;color:#00685c;font-size:.8rem}
+h1{letter-spacing:-.04em;line-height:1.15;margin-bottom:.3em}
+p,small{color:#49636a}
+form,details{padding:1rem;border-radius:16px;background:white;margin:.65rem 0;overflow-wrap:anywhere}
+summary{cursor:pointer;font-weight:650}
+small{display:block;font-weight:450}
+button,input{font:inherit;min-height:44px;vertical-align:middle}
+button{border:none;background:#00685c;color:white;padding:.6rem 1rem;border-radius:12px;font-weight:600;cursor:pointer}
+input[type=password]{display:block;width:100%;box-sizing:border-box;margin-top:.5rem}
+form button{display:block;width:100%;margin-top:.6rem}
+a{color:#00685c}
