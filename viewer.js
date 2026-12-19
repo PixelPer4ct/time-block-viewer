@@ -1,35 +1,13 @@
+import { render } from './activity.js?v=2'
 import { openBlock, importKey } from './crypto.mjs'
 const get = selector => document.querySelector(selector)
 const id = location.hash.slice(1)
 const status = get('#status'), form = get('form'), forget = get('#forget')
-const clock = t => new Date(t * 1000).toLocaleTimeString([], {hour:'numeric', minute:'2-digit',second:'2-digit'})
-const duration = s => Math.floor(s / 60) + 'm ' + s % 60 + 's'
 function add(parent, tag, text) {
   const node = document.createElement(tag)
   node.textContent = text
   parent.append(node)
   return node
-}
-function render(rows) {
-  if (!rows.length) throw Error()
-  get('h1').textContent = new Date(rows[0].start * 1000).toLocaleDateString([], {month:'long',day:'numeric',year:'numeric'})
-  status.textContent = clock(rows[0].start) + ' – ' + clock(rows.at(-1).end) + ' · ' +
-    duration(rows.reduce((sum, row) => sum + row.active, 0)) + ' active'
-  for (const row of rows) {
-    const panel = add(get('#timeline'), 'details', '')
-    const label = add(panel, 'summary', row.app)
-    add(label, 'small', clock(row.start) + ' · ' + duration(row.app === 'Idle' ? row.end - row.start : row.active))
-    add(panel, 'p', row.title || row.category || 'No title recorded')
-    if (row.category) add(panel, 'small', row.category)
-    try {
-      const url = new URL(row.url)
-      if (['https:', 'http:'].includes(url.protocol) && !url.username && !url.password) {
-        const link = add(panel, 'a', 'Open ' + url.hostname)
-        link.href = url.href
-        link.rel = 'noreferrer'
-      }
-    } catch {}
-  }
 }
 window.addEventListener('hashchange', () => location.reload())
 function storage(action, value) {
